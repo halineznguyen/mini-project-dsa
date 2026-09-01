@@ -2,6 +2,7 @@ import csv
 from code.haversine import haversine
 
 def parse_airports():
+    # Airport information is stored in hash tables
     airport_code = set()
     airport_coor = {}
     airports_file = 'data/airports.dat'
