@@ -44,6 +44,7 @@ class MinHeap:
             if child_index is None:
                 break
             if self._has_higher_distance(node, self.heap[child_index]):
+                # swap
                 self.heap[current_index] = self.heap[child_index]
                 current_index = child_index
             else:
@@ -62,7 +63,6 @@ class MinHeap:
         else:
             return right_index
 
-    # utility methods to get parent, left child, and right child indices
     def parent(self, index):
         return (index - 1) // 2
 

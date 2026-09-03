@@ -34,7 +34,7 @@ class Airport_Graph:
 
         return 0
 
-    def unoptimized_bfs(self, source_airport, destination_airport):
+    def bfs(self, source_airport, destination_airport):
         start_time = time.time()
         visited = {}
         queue = [source_airport]
@@ -144,7 +144,7 @@ class Airport_Graph:
         return None, round(end_time - start_time, 4)
 
     def output(self, source_airport, destination_airport):
-        bfs_output = self.unoptimized_bfs(source_airport, destination_airport)
+        bfs_output = self.bfs(source_airport, destination_airport)
         if bfs_output[0] is None:
             u_bfs_airports_path, u_bfs_airports_count, u_bfs_distance= [None] * 3
             u_bfs_time = bfs_output[1]
@@ -169,33 +169,33 @@ class Airport_Graph:
         rows = [
             [
                 "Route",
-                u_bfs_airports_path if u_bfs_airports_path is not None else "N\\A",
-                dijkstra_airports_path if dijkstra_airports_path is not None else "N\\A",
-                u_dijkstra_airports_path if u_dijkstra_airports_path is not None else "N\\A"
+                u_bfs_airports_path if u_bfs_airports_path is not None else "There is no path",
+                dijkstra_airports_path if dijkstra_airports_path is not None else "There is no path",
+                u_dijkstra_airports_path if u_dijkstra_airports_path is not None else "There is no path"
             ],
             [
                 "Number of Flights",
-                str(u_bfs_airports_count - 1) if u_bfs_airports_count is not None else "N\\A",
-                str(dijkstra_airports_count -1) if dijkstra_airports_count is not None else "N\\A",
-                str(u_dijkstra_airports_count -1) if u_dijkstra_airports_count is not None else "N\\A"
+                str(u_bfs_airports_count - 1) if u_bfs_airports_count is not None else "There is no path",
+                str(dijkstra_airports_count -1) if dijkstra_airports_count is not None else "There is no path",
+                str(u_dijkstra_airports_count -1) if u_dijkstra_airports_count is not None else "There is no path"
             ],
             [
                 "Number of Intermedia Stops",
-                str(u_bfs_airports_count - 2) if u_bfs_airports_count is not None else "N\\A",
-                str(dijkstra_airports_count - 2) if dijkstra_airports_count is not None else "N\\A",
-                str(u_dijkstra_airports_count - 2) if u_dijkstra_airports_count is not None else "N\\A"
+                str(u_bfs_airports_count - 2) if u_bfs_airports_count is not None else "There is no path",
+                str(dijkstra_airports_count - 2) if dijkstra_airports_count is not None else "There is no path",
+                str(u_dijkstra_airports_count - 2) if u_dijkstra_airports_count is not None else "There is no path"
             ],
             [
                 "Total Estimated Distance",
-                f"{u_bfs_distance} km" if u_bfs_distance is not None else "N\\A",
-                f"{dijkstra_distance} km" if dijkstra_distance is not None else "N\\A",
-                f"{u_dijkstra_distance} km" if u_dijkstra_distance is not None else "N\\A"
+                f"{u_bfs_distance} km" if u_bfs_distance is not None else "There is no path",
+                f"{dijkstra_distance} km" if dijkstra_distance is not None else "There is no path",
+                f"{u_dijkstra_distance} km" if u_dijkstra_distance is not None else "There is no path"
             ],
             [
                 "Running Time",
-                f"{u_bfs_time} seconds" if u_bfs_time is not None else "N\\A",
-                f"{dijkstra_time} seconds" if dijkstra_time is not None else "N\\A",
-                f"{u_dijkstra_time} seconds" if u_dijkstra_time is not None else "N\\A"
+                f"{u_bfs_time} seconds" if u_bfs_time is not None else "There is no path",
+                f"{dijkstra_time} seconds" if dijkstra_time is not None else "There is no path",
+                f"{u_dijkstra_time} seconds" if u_dijkstra_time is not None else "There is no path"
             ]
         ]
         all_data = [headers] + rows
@@ -208,72 +208,4 @@ class Airport_Graph:
         print(seperator)
         for row in rows:
             print(format_template.format(*row))
-
-
-# def bidirectional_bfs(self, source_airport, destination_airport):
-        # start_time = time.time()
-        # visited_start = {}
-        # visited_end = {}
-        # visited_start[source_airport] = None
-        # visited_end[destination_airport] = None
-        # queue_start = [[source_airport]]
-        # queue_end = [destination_airport]
-        # intersect_node = None
-
-        # while queue_start and queue_end:
-        #     # Queue start
-        #     level_start = queue_start.pop(0)
-        #     level_queue_start = []
-        #     for current in level_start:
-        #         for airport in self.adjacency_list[current]:
-        #             if airport[0] not in visited_start:
-        #                 visited_start[airport[0]] = current
-        #                 level_queue_start.append(airport[0])
-    
-        #                 if airport[0] in visited_end:
-        #                     intersect_node = airport[0]
-        #             if intersect_node:
-        #                 break
-        #         if intersect_node:
-        #             break
-        #     queue_start.append(level_queue_start)
-
-        #     # Queue end
-        #     level_end = queue_start.pop(0)
-        #     level_queue_end = []
-        #     for current in level_end:
-        #         for airport in self.reverse_adjacency_list[current]:
-        #             if airport[0] not in visited_end:
-        #                 visited_end[airport[0]] = current
-        #                 level_queue_end.append(airport[0])
-    
-        #                 if airport[0] in visited_start:
-        #                     intersect_node = airport[0]
-        #                     break
-        #             if intersect_node:
-        #                 break
-        #         if intersect_node:
-        #             break
-
-        #     queue_end.append(level_queue_end)
-
-        # if intersect_node is None:
-        #     return None
-
-        # path = []
-        # current = intersect_node
-        # while current is not None:
-        #     path.append(current)
-        #     current = visited_start[current]
-        # path.reverse()
-        # current = visited_end.get(intersect_node)
-        # while current is not None:
-        #     path.append(current)
-        #     current = visited_end.get(current)
-
-        # distance = 0
-        # for i in range(len(path) - 1):
-        #     distance += self.get_distance(path[i],path[i + 1])
-
-        # end_time = time.time()
-        # return " -> ".join(path), len(path), round(distance), round(end_time - start_time, 4)
+        print('\n')

@@ -3,7 +3,7 @@ from code.data import parse_airports, add_routes
 
 
 def evaluation_test(airport_graph):
-    evaluation_tests = [("SGN", "PQC"), ("SIN", "JFK"), ("LHR", "HND"), ("IPC", "CDG"), ("SYD", "EZE"), ("LAX", "NRT")]
+    evaluation_tests = [("SGN", "PQC"), ("SIN", "JFK"), ("LHR", "HND"), ("IPC", "CDG"), ("SYD", "EZE"), ("LAX", "NRT"), ("AGF", "MJK")]
 
     for source, destination in evaluation_tests:
         airport_graph.output(source, destination)
@@ -42,6 +42,7 @@ def main():
 
                 if destination_airport not in airport_code:
                     print("Destination airport invalid. Please enter another source.")
+                    continue
 
                 airport_graph.output(source_airport, destination_airport)
 
